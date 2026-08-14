@@ -96,3 +96,85 @@ useMutation({
 ## 🚀 セットアップ
 
 ### 1. 依存関係のインストール
+
+```bash
+npm install
+```
+
+### 2. 環境変数の設定
+
+`.env.local` を作成:
+
+```bash
+NEXT_PUBLIC_APP_NAME=My Todos
+NEXT_PUBLIC_API_HOST=http://localhost:4000
+```
+
+### 3. 開発サーバー起動 (2 ターミナル)
+
+**ターミナル 1: json-server (API)**
+```bash
+npm run api
+```
+→ [http://localhost:4000](http://localhost:4000)
+
+**ターミナル 2: Next.js**
+```bash
+npm run dev
+```
+→ [http://localhost:3000](http://localhost:3000)
+
+## 📁 ディレクトリ構成
+
+```
+next-todo/
+├── app/
+│   ├── (authenticated)/         # 認証必須エリア (Route Group)
+│   │   ├── layout.tsx           # 共通ヘッダー
+│   │   ├── page.tsx             # Todo 一覧
+│   │   ├── useHomePage.ts       # Todo 用 Page Hook
+│   │   ├── loading.tsx / error.tsx
+│   │   ├── todos/[id]/          # Todo 詳細 (動的ルート)
+│   │   └── records/             # Records アプリ
+│   │       ├── page.tsx
+│   │       ├── useRecordsPage.ts
+│   │       ├── loading.tsx
+│   │       └── [id]/
+│   ├── (public)/                # 公開エリア
+│   │   └── login/
+│   ├── about/                   # About ページ (Server Component)
+│   ├── _components/             # 共通コンポーネント (Private Folder)
+│   │   ├── TodoForm.tsx / TodoItem.tsx / TodoList.tsx
+│   │   ├── FilterTabs.tsx / Footer.tsx
+│   │   ├── RecordCard.tsx / RecordEditModal.tsx
+│   ├── _lib/
+│   │   ├── api/                 # Axios クライアント + ドメイン別 API
+│   │   ├── types/               # ドメイン別型定義
+│   │   └── toaster.ts           # Chakra Toaster インスタンス
+│   ├── _stores/                 # Zustand ストア
+│   │   ├── useFilterStore.ts
+│   │   └── useRecordFilterStore.ts
+│   ├── providers.tsx            # QueryClientProvider + ChakraProvider + Toaster
+│   ├── theme.ts                 # Chakra デザインシステム (brand カラー)
+│   ├── layout.tsx
+│   └── globals.css
+├── db.json                      # json-server のデータソース
+└── package.json
+```
+
+## 🎯 学習成果
+
+- 派生 state と `useEffect` の使い分け (Phase 1)
+- Server / Client Component の境界と `'use client'` の判断 (Phase 2)
+- Style Props によるスタイリング思想 (Phase 3)
+- サーバー状態 (Query) と UI 状態 (Zustand) の分離 (Phase 4)
+- カスタムフックによる責務分離 (Phase 5)
+- 楽観的更新 + トースト通知の実装 (Phase 6)
+
+## 📖 学習リソース
+
+- [React 公式ドキュメント](https://ja.react.dev/)
+- [Next.js Docs](https://nextjs.org/docs)
+- [Chakra UI v3](https://www.chakra-ui.com/)
+- [TanStack Query](https://tanstack.com/query/latest)
+- [Zustand](https://zustand-demo.pmnd.rs/)
