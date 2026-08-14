@@ -1,0 +1,57 @@
+{
+  "todos": [
+    {
+      "id": "2",
+      "title": "React 学習",
+      "done": false
+    },
+    {
+      "id": "3",
+      "title": "散歩する",
+      "done": false
+    },
+    {
+      "title": "test",
+      "done": false,
+      "id": "0E6zfxtpbGY"
+    }
+  ],
+  "records": [
+    {
+      "id": "r-1",
+      "title": "会員登録機能のリリース（テストテストテスト）",
+      "description": "新規ユーザー登録フローを本番反映するテスト\n\nテスト\nテスト\n",
+      "status": "in_progress",
+      "createdAt": "2026-07-10T09:00:00.000Z"
+    },
+    {
+      "id": "r-2",
+      "title": "決済 API との統合",
+      "description": "Stripe との webhook 疎通確認を行う",
+      "status": "pending",
+      "createdAt": "2026-07-12T10:30:00.000Z"
+    },
+    {
+      "id": "r-3",
+      "title": "管理画面のリファクタ",
+      "description": "レガシー Angular コードを Next.js に置換",
+      "status": "done",
+      "createdAt": "2026-07-05T14:00:00.000Z"
+    },
+    {
+      "id": "r-4",
+      "title": "デザインシステム策定",
+      "description": "Chakra UI トークンとブランドカラーの整理",
+      "status": "in_progress",
+      "createdAt": "2026-07-15T11:00:00.000Z"
+    },
+    {
+      "id": "r-5",
+      "title": "旧仕様書の整理",
+      "description": "廃止された機能のドキュメントを archive 対応",
+      "status": "archived",
+      "createdAt": "2026-06-20T08:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
